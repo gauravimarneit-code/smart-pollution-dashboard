@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Pollution Tracking Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">☁ <span>AirWatch</span></div>
+    <p class="nav-label">MONITORING</p>
+    <a class="active" href="/">▦ &nbsp; Dashboard</a>
+    <a href="#readings">◷ &nbsp; Live readings</a>
+    <div class="sidebar-note">SMART CITY<br><small>Pollution intelligence</small></div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div><p class="eyebrow">ENVIRONMENT MONITORING</p><h1>Smart Pollution Dashboard</h1>
+      <p class="sub">Monitor air quality indicators across your city.</p></div>
+      <button id="demoBtn">＋ Add demo reading</button>
+    </header>
+
+    <section class="status-row">
+      <div><span class="dot"></span> System operational</div>
+      <span id="updated">Loading latest data…</span>
+    </section>
+
+    <section class="cards">
+      <article class="metric"><div class="metric-top"><span>Average PM2.5</span><span>◉</span></div><strong id="pm25">—</strong><small>µg/m³ · Fine particles</small><div class="meter"><i id="pm25bar"></i></div></article>
+      <article class="metric"><div class="metric-top"><span>Average PM10</span><span>◉</span></div><strong id="pm10">—</strong><small>µg/m³ · Coarse particles</small><div class="meter"><i id="pm10bar"></i></div></article>
+      <article class="metric"><div class="metric-top"><span>Average CO₂</span><span>◉</span></div><strong id="co2">—</strong><small>ppm · Carbon dioxide</small><div class="meter"><i id="co2bar"></i></div></article>
+      <article class="metric"><div class="metric-top"><span>Temperature</span><span>◉</span></div><strong id="temp">—</strong><small>°C · Average temperature</small><div class="meter"><i id="tempbar"></i></div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Pollution trends</h2><p>Recent sensor readings</p></div><span class="tag">HISTORY</span></div>
+        <canvas id="trendChart"></canvas>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Location overview</h2><p>Latest reading by location</p></div></div>
+        <div id="locations" class="locations"></div>
+        <p class="disclaimer">Demo data is generated for academic demonstration. Connect real sensors or an approved data API for live measurements.</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>PM2.5 forecast (ML)</h2><p>Gradient Boosting prediction for the next 12 hours</p></div>
+          <select id="forecastLoc"></select></div>
+        <canvas id="forecastChart"></canvas>
+        <div id="forecastTags" class="tags"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>AQI classifier (ML)</h2><p>Random Forest predicts the air-quality band</p></div></div>
+        <div class="ml-form">
+          <label>PM10 (µg/m³)<input id="clsPm10" type="number" value="120"></label>
+          <label>CO₂ (ppm)<input id="clsCo2" type="number" value="750"></label>
+          <label>Temp (°C)<input id="clsTemp" type="number" value="32"></label>
+          <button id="clsBtn">Classify</button>
+        </div>
+        <div id="clsResult" class="cls-result">Enter sensor values and press Classify.</div>
+        <p class="disclaimer">Trained on stored readings with PM2.5 hidden, so it must infer the band from PM10, CO₂ and temperature.</p>
+      </article>
+    </section>
+
+    <section class="content-grid" style="grid-template-columns:1fr 1fr">
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Anomaly detection (ML)</h2><p>Unusual readings flagged by Isolation Forest</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Location</th><th>PM2.5</th><th>PM10</th><th>CO₂</th><th>When</th></tr></thead><tbody id="anomalyBody"></tbody></table></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Model performance</h2><p id="trainedAt">Loading…</p></div><button class="secondary" id="retrainBtn">⟳ Retrain</button></div>
+        <div id="modelMetrics" class="locations"></div>
+        <p class="disclaimer">MAE = mean absolute error in µg/m³ on a held-out chronological test set. "Naive" predicts the last value again; the ML model should beat it.</p>
+      </article>
+    </section>
+
+    <section class="panel table-panel" id="readings">
+      <div class="panel-heading"><div><h2>Recent readings</h2><p>Latest stored sensor records</p></div><button class="secondary" id="refreshBtn">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Location</th><th>PM2.5</th><th>PM10</th><th>CO₂</th><th>Temp.</th><th>Recorded at</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+    </section>
+    <footer>Smart Pollution Tracking Dashboard · Cloud Computing Mini Project</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

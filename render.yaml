@@ -1,0 +1,9 @@
+# Render Blueprint - deploys the Dockerfile as a public web service.
+# Push this project to GitHub, then Render > New > Blueprint > pick the repo.
+services:
+  - type: web
+    name: smart-pollution-dashboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

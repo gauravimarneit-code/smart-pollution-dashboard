@@ -1,0 +1,12 @@
+services:
+  pollution-dashboard:
+    build: .
+    container_name: smart-pollution-dashboard
+    ports:
+      - "8000:8000"
+    volumes:
+      - pollution_data:/data
+    restart: unless-stopped
+
+volumes:
+  pollution_data:
